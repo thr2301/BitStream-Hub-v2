@@ -1,6 +1,6 @@
-# BeatStream Hub v2
+# BitStream Hub v2
 
-BeatStream Hub is a distance and sound monitor built around a Raspberry Pi Pico 2 W. Two buttons select what to measure; a 128 × 64 OLED shows the readings, and a status LED identifies the active sensor. The same messages are printed to the MicroPython USB serial console.
+BitStream Hub is a distance and sound monitor built around a Raspberry Pi Pico 2 W. Two buttons select what to measure; a 128 × 64 OLED shows the readings, and a status LED identifies the active sensor. The same messages are printed to the MicroPython USB serial console.
 
 Unlike the original **BitStream Hub** web dashboard, this version runs on the Pico itself. It does not use Wi-Fi, serve a JSON API, or require FastAPI or Chart.js.
 
@@ -18,6 +18,7 @@ Unlike the original **BitStream Hub** web dashboard, this version runs on the Pi
 1. Check the module socket pinouts below **before applying USB power**. The firmware expects a 128 × 64 SSD1306-compatible I²C display.
 2. Install [MicroPython for the Raspberry Pi Pico 2 W](https://micropython.org/download/RPI_PICO2_W/). Make sure the `ssd1306` module is available on the device. If `import ssd1306` fails, copy the [MicroPython SSD1306 driver](https://github.com/micropython/micropython-lib/tree/master/micropython/drivers/display/ssd1306) to the Pico as `ssd1306.py`.
 3. Copy [main.py](./main.py) to the **root of the Pico’s filesystem**, then reset the board. The startup logo appears for two seconds. Press and release **Confirm** when prompted to open the menu.
+4. The files for the KiCad are included in the folder bitStreamHub
 
 If startup reports `OLED not found at I2C address 0x3C or 0x3D`, check the OLED’s power, ground, SDA, and SCL. The program scans I²C0 at 400 kHz and requires a display at one of those two addresses; it does not fall back to serial-only operation.
 
