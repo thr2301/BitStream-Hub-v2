@@ -4,6 +4,13 @@ BeatStream Hub is a distance and sound monitor built around a Raspberry Pi Pico 
 
 Unlike the original **BitStream Hub** web dashboard, this version runs on the Pico itself. It does not use Wi-Fi, serve a JSON API, or require FastAPI or Chart.js.
 
+<details>
+<summary>Original web dashboard (previous version)</summary>
+
+![Original BitStream Hub dashboard for selecting and plotting sound or distance readings](https://github.com/user-attachments/assets/4969ad1e-03c7-4dcd-afad-9da380a123d1)
+
+</details>
+
 [Firmware](./main.py) · [KiCad project](./beatStreamHub.kicad_pro) · [Schematic](./beatStreamHub.kicad_sch) · [PCB layout](./beatStreamHub.kicad_pcb) · [Fabrication ZIP](./gerbers.zip)
 
 ## Run it on the Pico
@@ -40,6 +47,8 @@ With USB power disconnected, fit the Pico 2 W to U1 and check each module agains
 
 **Check the labels on the actual modules before powering up.** Some four-pin OLEDs swap VCC and GND. Use 3.3 V-compatible modules and keep I²C pull-ups at 3.3 V. USB powers the Pico; `3V3(OUT)` on physical pin 36 supplies the peripherals.
 
+<img width="1075" height="490" alt="image" src="https://github.com/user-attachments/assets/43cfd14b-45a7-4e72-a922-6acaab67746b" />
+
 ### Pico pin map
 
 Use the **GPIO** column in MicroPython. The **header pin** column is for checking the physical board.
@@ -61,27 +70,21 @@ The buttons are **active low**: enable the Pico’s internal pull-ups and read a
 
 ## PCB and fabrication
 
-The board is **84 × 56 mm**. It has two copper layers, with **all traces and the ground pour on B.Cu and no vias**. The front copper Gerber is still required for the plated through-hole pads.
+The board is **84 × 56 mm**. It has one copper layers, with **all traces and the ground pour on B.Cu and no vias**. 
+Open the [project](./beatStreamHub.kicad_pro) in KiCad 10 to inspect or edit the design. For bare-board fabrication, use the [Gerber and drill ZIP](./gerbers.zip); the same outputs are available [unpacked](./gerbers/).
 
-Open the [project](./beatStreamHub.kicad_pro) in KiCad 10 to inspect or edit the design. For bare-board fabrication, use the [Gerber and drill ZIP](./gerbers.zip); the same outputs are available [unpacked](./gerbers/). If you edit the PCB, refill the ground zone, run the design-rule check, and regenerate the fabrication files before ordering.
+<img width="856" height="557" alt="image" src="https://github.com/user-attachments/assets/01c572d7-88c0-4c2a-aba4-68a4d36c8024" />
 
-## Project history
-
-The original BitStream Hub used a MicroPython HTTP API and a FastAPI-served Chart.js dashboard that polled the node once per second. That dashboard is not an output of the current firmware.
-
-<details>
-<summary>Original web dashboard (previous version)</summary>
-
-![Original BitStream Hub dashboard for selecting and plotting sound or distance readings](https://github.com/user-attachments/assets/4969ad1e-03c7-4dcd-afad-9da380a123d1)
-
-</details>
+## Testing
+It is tested and worked perfectly on breadboard.
 
 ## Hardware references
 
 - [Raspberry Pi Pico 2 W specifications](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html#pico2w-technical-specification)
 - [Grove Ultrasonic Ranger](https://wiki.seeedstudio.com/Grove-Ultrasonic_Ranger/)
 - [Waveshare Sound Sensor](https://www.waveshare.com/wiki/Sound_Sensor)
+- [OLED screen](https://grobotronics.com/oled-module-0.96-128x64-i2c-white.html?sl=en&srsltid=AY6E960BEr5WqKFAH7z3HrmlUFCY1OTpXP9lkMmjrbuO7FibJvhG6NUc)
 
-## License
+## TODO
+Assembly the PCB and test it.
 
-The original BitStream Hub README identifies the software as MIT-licensed. This hardware folder does not include a separate license file for the PCB design.
