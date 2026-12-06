@@ -72,7 +72,7 @@ The buttons are **active low**: enable the Pico’s internal pull-ups and read a
 ## PCB and fabrication
 
 The board is **84 × 56 mm**. It has one copper layers, with **all traces and the ground pour on B.Cu and no vias**. 
-Open the [project](./beatStreamHub.kicad_pro) in KiCad 10 to inspect or edit the design. For bare-board fabrication, use the [Gerber and drill ZIP](./gerbers.zip); the same outputs are available [unpacked](./gerbers/).
+Open the [project](./beatStreamHub.kicad_pro) in KiCad 10 to inspect or edit the design. 
 
 <img width="1063" height="659" alt="image" src="https://github.com/user-attachments/assets/464adbcf-90b1-4605-8fa4-e79d39cd6f48" />
 
